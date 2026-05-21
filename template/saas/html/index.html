@@ -1,0 +1,258 @@
+{include file=comm/head.html}
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content fade-in">
+        <div class="hero-badge"><span class="dot"></span> 新一代企业 SaaS 解决方案</div>
+        <h1>{sort:topname}引领数字化转型<br>赋能业务增长</h1>
+        <p>为企业提供一站式云端解决方案，覆盖营销、销售、服务全链路，助力企业实现数字化升级与高效增长。</p>
+        <div class="hero-actions">
+          <a href="{pboot:sitepath}/about/pricing.html" class="btn btn-gold btn-lg">免费试用</a>
+          <a href="{pboot:sitepath}/about/message.html" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.3);color:white">预约演示</a>
+        </div>
+      </div>
+      <div class="hero-visual fade-in">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Modern+SaaS+dashboard+interface+with+analytics+charts,+clean+dark+theme,+professional+UI+design,+abstract+data+visualization&image_size=portrait_4_3" alt="SaaS Dashboard">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-grid section-sm" style="background:var(--color-primary);opacity:1">
+  <div class="container" style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:48px;opacity:0.45">
+    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Simple+geometric+company+logo+mark,+minimalist+abstract+symbol,+clean+tech+brand+identity,+dark+background&image_size=square" height="28" alt="">
+    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Simple+geometric+company+logo+mark,+minimalist+abstract+symbol,+clean+tech+brand+identity,+dark+background&image_size=square" height="28" alt="">
+    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Simple+geometric+company+logo+mark,+minimalist+abstract+symbol,+clean+tech+brand+identity,+dark+background&image_size=square" height="28" alt="">
+    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Simple+geometric+company+logo+mark,+minimalist+abstract+symbol,+clean+tech+brand+identity,+dark+background&image_size=square" height="28" alt="">
+    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Simple+geometric+company+logo+mark,+minimalist+abstract+symbol,+clean+tech+brand+identity,+dark+background&image_size=square" height="28" alt="">
+    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Simple+geometric+company+logo+mark,+minimalist+abstract+symbol,+clean+tech+brand+identity,+dark+background&image_size=square" height="28" alt="">
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">核心功能</span>
+      <h2>一站式 SaaS 解决方案</h2>
+      <p class="section-subtitle">覆盖企业运营全场景，从获客到留存，为您的业务提供全方位支持</p>
+    </div>
+    <div class="features-grid">
+      {pboot:list scode=5 num=6 order=sorting}
+      <div class="feature-card fade-in">
+        <div class="feature-icon">&#9679;</div>
+        <h3><a href="[list:link]">[list:title lencn=12]</a></h3>
+        <p>[list:content drophtml=1 dropblank=1 lencn=60]</p>
+      </div>
+      {/pboot:list}
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">客户案例</span>
+      <h2>他们都在用 {pboot:sitetitle}</h2>
+      <p class="section-subtitle">来自各行业领先企业的真实反馈，见证数字化升级的力量</p>
+    </div>
+    <div class="case-grid">
+      {pboot:list scode=6 num=4 order=date}
+      <div class="case-card fade-in">
+        <div class="card-img card-img-200"><a href="[list:link]"><img src="[list:ico]" alt="[list:title]"></a></div>
+        <div class="card-body">
+          <h5><a href="[list:link]">[list:title lencn=20]</a></h5>
+          <p class="text-soft fs-14 mt-2">[list:content drophtml=1 dropblank=1 lencn=80]</p>
+          <div class="case-result">
+            <div class="case-metric"><div class="case-metric-num">+[list:outtime]</div><div class="case-metric-label">效率提升</div></div>
+            <div class="case-metric"><div class="case-metric-num">-[list:visits]</div><div class="case-metric-label">成本降低</div></div>
+          </div>
+        </div>
+      </div>
+      {/pboot:list}
+    </div>
+    <div class="text-center mt-4">
+      <a href="{pboot:sitepath}/case/caselist.html" class="btn btn-outline">查看全部案例 &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:linear-gradient(180deg,#f8fafc,white)">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">数据驱动</span>
+      <h2>用数字说话</h2>
+    </div>
+    <div class="stats-grid fade-in">
+      <div><div class="stat-number" data-count="50000">0</div><div class="stat-label">服务企业客户</div></div>
+      <div><div class="stat-number" data-count="99">0</div><div class="stat-label">系统可用率 %</div></div>
+      <div><div class="stat-number" data-count="365">0</div><div class="stat-label">天技术支持</div></div>
+      <div><div class="stat-number" data-count="1000">0</div><div class="stat-label">合作伙伴</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">灵活定价</span>
+      <h2>选择适合您的方案</h2>
+      <p class="section-subtitle">灵活透明的定价，随业务增长弹性扩展</p>
+    </div>
+    <div class="text-center mb-4 fade-in">
+      <div class="pricing-toggle">
+        <button class="active" data-period="monthly">按月付费</button>
+        <button data-period="yearly">按年付费 <span class="pricing-save">省20%</span></button>
+      </div>
+    </div>
+    <div class="pricing-grid fade-in">
+      <div class="pricing-card">
+        <div class="pricing-name">基础版</div>
+        <div class="pricing-desc">适合初创团队快速启动</div>
+        <div class="pricing-price"><span class="currency">&yen;</span><span class="amount" data-price-monthly="299" data-price-yearly="239">299</span><span class="period">/月</span></div>
+        <ul class="pricing-features">
+          <li>5 个团队成员</li>
+          <li>基础数据分析</li>
+          <li>邮件支持</li>
+          <li>10GB 存储空间</li>
+          <li class="disabled">高级报表</li>
+          <li class="disabled">API 接口</li>
+        </ul>
+        <a href="{pboot:sitepath}/about/message.html" class="btn btn-outline w-100">免费试用</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">最受欢迎</div>
+        <div class="pricing-name">专业版</div>
+        <div class="pricing-desc">适合成长型企业规模化运营</div>
+        <div class="pricing-price"><span class="currency">&yen;</span><span class="amount" data-price-monthly="899" data-price-yearly="719">899</span><span class="period">/月</span></div>
+        <ul class="pricing-features">
+          <li>20 个团队成员</li>
+          <li>高级数据分析</li>
+          <li>7x24 电话支持</li>
+          <li>100GB 存储空间</li>
+          <li>高级报表</li>
+          <li>API 接口</li>
+        </ul>
+        <a href="{pboot:sitepath}/about/message.html" class="btn btn-gold w-100">立即开通</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-name">企业版</div>
+        <div class="pricing-desc">适合大型企业的定制化需求</div>
+        <div class="pricing-price"><span class="currency">&yen;</span><span class="amount" data-price-monthly="2999" data-price-yearly="2399">2999</span><span class="period">/月</span></div>
+        <ul class="pricing-features">
+          <li>无限团队成员</li>
+          <li>全功能数据看板</li>
+          <li>专属客户经理</li>
+          <li>1TB 存储空间</li>
+          <li>定制化报表</li>
+          <li>优先 API 速率</li>
+        </ul>
+        <a href="{pboot:sitepath}/about/message.html" class="btn btn-outline w-100">联系销售</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">客户评价</span>
+      <h2>听听客户怎么说</h2>
+    </div>
+    <div class="testimonial-grid">
+      {pboot:message num=3}
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-text">[message:content lencn=120]</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">[message:nickname len=1]</div>
+          <div>
+            <div class="testimonial-name">[message:nickname]</div>
+            <div class="testimonial-role">[message:bs]</div>
+          </div>
+        </div>
+      </div>
+      {/pboot:message}
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">常见问题</span>
+      <h2>FAQ</h2>
+    </div>
+    <div class="accordion fade-in">
+      <div class="accordion-item open">
+        <button class="accordion-header">如何开始免费试用？<span class="accordion-icon">&#9660;</span></button>
+        <div class="accordion-body"><div class="accordion-content">注册账号后即可获得14天免费试用期，无需绑定信用卡。试用期间可使用专业版全部功能。</div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">是否支持数据导出？<span class="accordion-icon">&#9660;</span></button>
+        <div class="accordion-body"><div class="accordion-content">支持将数据导出为CSV、Excel、PDF等多种格式，您也可以使用API接口进行数据对接。</div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">如何升级或降低套餐？<span class="accordion-icon">&#9660;</span></button>
+        <div class="accordion-body"><div class="accordion-content">您可以在后台随时升级或降级套餐，费用按日折算，升级即时生效，降级次月生效。</div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">数据安全如何保障？<span class="accordion-icon">&#9660;</span></button>
+        <div class="accordion-body"><div class="accordion-content">我们采用SSL加密传输、数据异地备份、权限分级管理等多重安全措施，并通过ISO27001信息安全认证。</div></div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="{pboot:sitepath}/about/faq.html" class="btn btn-link">查看更多常见问题 &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">最新动态</span>
+      <h2>资讯 & 洞察</h2>
+    </div>
+    <div class="row">
+      {pboot:list scode=2 num=3 order=date}
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="card fade-in">
+          <div class="card-img card-img-200"><a href="[list:link]"><img src="[list:ico]" alt="[list:title]"></a></div>
+          <div class="card-body">
+            {pboot:if([list:istop]==1)}<span class="badge badge-danger">置顶</span>{/pboot:if}
+            {pboot:if([list:isrecommend]==1)}<span class="badge badge-info">推荐</span>{/pboot:if}
+            <h5 class="mt-2"><a href="[list:link]">[list:title lencn=20]</a></h5>
+            <p class="text-soft fs-14 mt-2">[list:content drophtml=1 dropblank=1 lencn=60]</p>
+            <div class="text-muted fs-12 mt-2">[list:date style=Y-m-d]</div>
+          </div>
+        </div>
+      </div>
+      {/pboot:list}
+    </div>
+    <div class="text-center mt-3">
+      <a href="{pboot:sitepath}/news/newslist.html" class="btn btn-outline">查看全部资讯 &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <div class="container">
+    <h2 class="fade-in">准备好开始了吗？</h2>
+    <p class="fade-in">立即注册，享受14天免费试用，无需信用卡</p>
+    <a href="{pboot:register}" class="btn btn-gold btn-lg fade-in">免费开始使用</a>
+  </div>
+</div>
+
+<script src="{pboot:sitetplpath}/swiper-4.3.5/js/swiper.min.js"></script>
+<script>
+  {pboot:slide num=5 gid=1}
+  // Swiper is configured for slide usage; hero section uses static visual
+  {/pboot:slide}
+  var swiper = new Swiper('.hero-swiper', {
+    direction: 'horizontal', loop: true, speed: 1500,
+    autoplay: { delay: 4000, disableOnInteraction: false },
+    pagination: { el: '.swiper-pagination', clickable: true },
+    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }
+  });
+</script>
+
+{include file=comm/foot.html}

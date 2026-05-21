@@ -1,0 +1,34 @@
+{include file=../comm/head.html}
+
+<div class="container pages">
+  <div class="member-layout">
+    {include file=left.html}
+
+    <div class="member-main">
+      <h4>我的评论</h4>
+      <div class="mt-4">
+        {pboot:mycomment}
+        <div class="comment-item">
+          <img class="comment-avatar" src="{user:headpic}" alt="">
+          <div class="comment-body">
+            <div class="comment-name">[mycomment:nickname] <span class="comment-time">[mycomment:date]</span></div>
+            <p class="comment-text">[mycomment:comment]</p>
+          </div>
+        </div>
+        {/pboot:mycomment}
+        {pboot:if({page:rows}>0)}
+        <div class="pagination">
+          <a href="{page:index}">首页</a>
+          <a href="{page:pre}">上一页</a>
+          <a href="{page:next}">下一页</a>
+          <a href="{page:last}">尾页</a>
+        </div>
+        {else}
+        <div class="text-center text-muted my-5">暂无评论</div>
+        {/pboot:if}
+      </div>
+    </div>
+  </div>
+</div>
+
+{include file=../comm/foot.html}

@@ -1,0 +1,52 @@
+{include file=../comm/head.html}
+
+<div class="container pages">
+  <div class="member-layout">
+    {include file=left.html}
+
+    <div class="member-main">
+      <h4>个人中心</h4>
+      <div class="mt-4">
+        <table class="compare-table" style="font-size:0.9rem">
+          <tr>
+            <td style="font-weight:600;border-bottom:1px solid var(--color-border-light);padding:16px 0">用户昵称</td>
+            <td style="border-bottom:1px solid var(--color-border-light);padding:16px 0">{user:nickname}</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;border-bottom:1px solid var(--color-border-light);padding:16px 0">会员组</td>
+            <td style="border-bottom:1px solid var(--color-border-light);padding:16px 0">{user:groupname}</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;border-bottom:1px solid var(--color-border-light);padding:16px 0">用户积分</td>
+            <td style="border-bottom:1px solid var(--color-border-light);padding:16px 0">{user:score}</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;border-bottom:1px solid var(--color-border-light);padding:16px 0">手机号码</td>
+            <td style="border-bottom:1px solid var(--color-border-light);padding:16px 0">{user:usermobile}</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;border-bottom:1px solid var(--color-border-light);padding:16px 0">邮箱地址</td>
+            <td style="border-bottom:1px solid var(--color-border-light);padding:16px 0">{user:useremail}</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;border-bottom:1px solid var(--color-border-light);padding:16px 0">注册时间</td>
+            <td style="border-bottom:1px solid var(--color-border-light);padding:16px 0">{user:register_time}</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;border-bottom:1px solid var(--color-border-light);padding:16px 0">登录次数</td>
+            <td style="border-bottom:1px solid var(--color-border-light);padding:16px 0">{user:login_count 是否为该对象属性}</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;border-bottom:1px solid var(--color-border-light);padding:16px 0">上次登录</td>
+            <td style="border-bottom:1px solid var(--color-border-light);padding:16px 0">{user:last_login_time style=Y-m-d H:i:s}</td>
+          </tr>
+        </table>
+        <div class="mt-4">
+          <a href="{pboot:umodify}" class="btn btn-outline">修改资料</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{include file=../comm/foot.html}

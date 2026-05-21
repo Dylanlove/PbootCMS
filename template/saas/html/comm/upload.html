@@ -1,0 +1,35 @@
+<div class="modal-overlay" id="uploadBox">
+  <div class="modal-dialog" style="max-width:640px">
+    <div class="modal-header">
+      <h5>文件上传</h5>
+      <button type="button" class="btn-link" onclick="document.getElementById('uploadBox').classList.remove('open')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <input type="file" id="uploadInput" accept="image/gif,image/jpeg,image/png" class="form-control">
+      </div>
+      <div id="uploadError" class="text-danger fs-12"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" onclick="document.getElementById('uploadBox').classList.remove('open')">关闭</button>
+      <button type="button" class="btn btn-primary uploadSubmit">上传</button>
+    </div>
+  </div>
+</div>
+
+<script>
+$(document).on('ready',function(){
+  var target;
+  $('.upload').on('click',function(){
+    target=$(this).data('target');
+    $('#uploadBox').addClass('open');
+  });
+  $('.uploadSubmit').on('click',function(){
+    var file=$('#uploadInput')[0].files[0];
+    if(!file){alert('请选择文件！');return;}
+    var formData=new FormData();
+    formData.append('upload',file);
+    $.ajax({type:'POST',url:'{pboot:upload}',data:formData,processData:false,contentType:false,dataType:'json',success:function(r){if(r.code==1){$(target).val(r.data);$('img'+target).attr('src','{pboot:sitepath}'+r.data);$('#uploadBox').removeClass('open');$('#uploadInput').val('');}else{alert(r.data);}},error:function(){alert('上传失败！');}});
+  });
+});
+</script>

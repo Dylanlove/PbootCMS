@@ -1,0 +1,37 @@
+{include file=comm/head.html}
+
+{include file=comm/top.html}
+
+<div class="container pages">
+  {include file=comm/position.html}
+  {include file=comm/sortnav.html}
+
+  <div class="row">
+    {pboot:list num=12 order=sorting}
+    <div class="col-12 col-sm-6 col-lg-4 mb-4">
+      <div class="card">
+        <div class="card-img card-img-200"><a href="[list:link]"><img src="[list:ico]" alt="[list:title]"></a></div>
+        <div class="card-body">
+          {pboot:if([list:istop]==1)}<span class="badge badge-danger">置顶</span>{/pboot:if}
+          {pboot:if([list:isrecommend]==1)}<span class="badge badge-warning">推荐</span>{/pboot:if}
+          {pboot:if([list:isheadline]==1)}<span class="badge badge-info">头条</span>{/pboot:if}
+          <h5 class="mt-2"><a href="[list:link]">[list:title lencn=16]</a></h5>
+          <p class="text-soft fs-14 mt-2">[list:content drophtml=1 dropblank=1 lencn=50]</p>
+          {pboot:tags id=[list:id] scode={sort:tcode}}
+          <a href="[tags:link]"><span class="badge badge-accent mt-1">[tags:text]</span></a>
+          {/pboot:tags}
+        </div>
+      </div>
+    </div>
+    {/pboot:list}
+  </div>
+
+  {include file=comm/page.html}
+
+  <form class="form-inline mb-5 justify-content-center" action="{pboot:scaction}" method="get">
+    <input type="text" name="keyword" class="form-control" placeholder="请输入关键字">
+    <button type="submit" class="btn btn-primary">搜索</button>
+  </form>
+</div>
+
+{include file=comm/foot.html}

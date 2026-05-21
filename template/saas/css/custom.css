@@ -1,0 +1,80 @@
+/* Custom overrides for SaaS template */
+/* Google Fonts fallback and page-specific adjustments */
+
+/* Font loading - uses Google Fonts CDN, falls back gracefully */
+/* DM Serif Display, DM Sans loaded via @import in head.html */
+
+/* Smooth page load */
+body {
+  animation: pageIn 0.4s var(--ease-out);
+}
+
+@keyframes pageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Navbar scroll effect additive */
+.site-header {
+  will-change: background, box-shadow;
+}
+
+/* Card elevation on scroll */
+.card {
+  will-change: transform;
+}
+
+/* Button ripple effect */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.btn:hover::after {
+  opacity: 1;
+}
+
+/* Compare table sticky first column */
+.compare-table th:first-child,
+.compare-table td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--color-surface);
+  z-index: 1;
+}
+
+.compare-table th:first-child {
+  background: rgba(6,182,212,0.03);
+}
+
+/* Pricing toggle animation */
+.pricing-toggle button {
+  transition: all 0.3s var(--ease-out);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(6,182,212,0.2);
+  color: var(--color-primary);
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .site-header, .site-footer, .online-service, .mobile-bar { display: none !important; }
+  body { background: white; color: black; }
+}

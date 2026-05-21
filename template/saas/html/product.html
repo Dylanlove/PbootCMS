@@ -1,0 +1,55 @@
+{include file=comm/head.html}
+
+{include file=comm/top.html}
+
+<div class="container pages">
+  {include file=comm/position.html}
+
+  <div class="row">
+    <div class="col-12 col-lg-6 mb-5">
+      <div class="swiper-container" style="border-radius:var(--radius-lg);overflow:hidden">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="{content:ico}" alt="{content:title}"></div>
+          {pboot:pics num=10 id={content:id}}
+          <div class="swiper-slide"><img src="[pics:src]" alt="[pics:title]"></div>
+          {/pboot:pics}
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-6 mb-3 pr-3">
+      <h2>{content:title}</h2>
+      <div class="text-soft my-3 border-bottom-dashed lh-3">时间：{content:date style=Y-m-d}</div>
+      <div class="text-soft my-3 border-bottom-dashed lh-3">浏览次数：{content:visits}</div>
+      <div class="text-soft my-3 border-bottom-dashed lh-3">类型：{content:ext_type}</div>
+      <div class="text-soft my-3 border-bottom-dashed lh-3">颜色：{content:ext_color}</div>
+      <div class="text-soft my-3 border-bottom-dashed lh-3">价格：&yen;{content:ext_price}</div>
+      <div class="my-3 lh-3">
+        <a href="{pboot:sitepath}/about/message.html" class="btn btn-gold">立即咨询</a>
+      </div>
+    </div>
+  </div>
+
+  <h5 class="border-bottom border-info pb-2 mb-2" style="color:var(--color-accent)">产品详情</h5>
+  <div class="content">{content:content}</div>
+
+  <div class="article-nav">
+    <span>上一篇：{content:precontent}</span>
+    <span>下一篇：{content:nextcontent}</span>
+  </div>
+</div>
+
+{include file=comm/comment.html}
+
+<script src="{pboot:sitetplpath}/swiper-4.3.5/js/swiper.min.js"></script>
+<script>
+var productSwiper = new Swiper('.swiper-container', {
+  loop: true,
+  pagination: { el: '.swiper-pagination', clickable: true },
+  navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }
+});
+</script>
+
+{include file=comm/foot.html}

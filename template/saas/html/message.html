@@ -1,0 +1,74 @@
+{include file=comm/head.html}
+
+{include file=comm/top.html}
+
+<div class="container pages">
+  {include file=comm/position.html}
+
+  {pboot:if({page:rows}>0)}
+  <h5 class="border-bottom border-info pb-2" style="color:var(--color-accent)">留言记录</h5>
+  {/pboot:if}
+
+  {pboot:message num=10}
+  <div class="comment-item">
+    <img class="comment-avatar" src="[message:headpic]" alt="">
+    <div class="comment-body">
+      <div class="comment-name">[message:nickname] <span class="comment-time">[message:askdate]</span></div>
+      <p class="comment-text">[message:content]</p>
+      <span class="badge badge-accent">[message:os]</span>
+      <span class="badge badge-accent">[message:bs]</span>
+
+      {pboot:if('[message:recontent]'!='')}
+      <div class="comment-reply mt-3 pt-3">
+        <div class="comment-name">管理员回复 <span class="comment-time">[message:replydate]</span></div>
+        <p class="comment-text">[message:recontent]</p>
+      </div>
+      {/pboot:if}
+    </div>
+  </div>
+  {/pboot:message}
+
+  {pboot:if({page:rows}>0)}
+  <div class="pagination">
+    <a href="{page:index}">首页</a>
+    <a href="{page:pre}">上一页</a>
+    {page:numbar}
+    <a href="{page:next}">下一页</a>
+    <a href="{page:last}">尾页</a>
+  </div>
+  {/pboot:if}
+
+  <div style="max-width:500px;margin:40px auto">
+    <h4 class="mb-3">给我们留言</h4>
+    <form onsubmit="return submsg(this);">
+      <div class="form-group">
+        <label for="contacts">联系人</label>
+        <input type="text" name="contacts" required id="contacts" class="form-control" placeholder="请输入联系人">
+      </div>
+      <div class="form-group">
+        <label for="mobile">手机</label>
+        <input type="text" name="mobile" required id="mobile" class="form-control" placeholder="请输入手机号码">
+      </div>
+      <div class="form-group">
+        <label for="content">留言内容</label>
+        <textarea name="content" id="content" class="form-control" placeholder="请输入留言内容"></textarea>
+      </div>
+      {pboot:if({pboot:msgcodestatus})}
+      <div class="form-group">
+        <div class="row">
+          <div class="col-6">
+            <input type="text" name="checkcode" required id="checkcode" class="form-control" placeholder="验证码">
+          </div>
+          <div class="col-6">
+            <img title="点击刷新" class="codeimg" style="height:38px;cursor:pointer" src="{pboot:checkcode}" onclick="this.src='{pboot:checkcode}?'+Math.random();">
+          </div>
+        </div>
+      </div>
+      {/pboot:if}
+      <button type="submit" class="btn btn-primary">提交留言</button>
+    </form>
+  </div>
+
+</div>
+
+{include file=comm/foot.html}

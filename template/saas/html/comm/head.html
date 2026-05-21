@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>{pboot:pagetitle}</title>
+<meta name="keywords" content="{pboot:pagekeywords}">
+<meta name="description" content="{pboot:pagedescription}">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,shrink-to-fit=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{pboot:sitetplpath}/swiper-4.3.5/css/swiper.min.css">
+<link rel="stylesheet" href="{pboot:sitetplpath}/css/style.css">
+<link rel="stylesheet" href="{pboot:sitetplpath}/css/custom.css">
+<link rel="shortcut icon" href="{pboot:sitepath}/favicon.ico" type="image/x-icon">
+<script src="{pboot:sitetplpath}/js/jquery-1.12.4.min.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a class="brand" href="{pboot:sitepath}/">
+        <img src="{pboot:sitelogo}" alt="{pboot:sitetitle}" height="36">
+      </a>
+
+      <button class="nav-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links">
+        <a href="{pboot:sitepath}/" class="{pboot:if(0=='{sort:scode}')}active{/pboot:if}">首页</a>
+        {pboot:nav num=10 parent=0}
+        <a href="[nav:link]" class="{pboot:if('[nav:scode]'=='{sort:tcode}')}active{/pboot:if}">[nav:name]</a>
+        {/pboot:nav}
+      </nav>
+
+      <div class="nav-actions">
+        {pboot:if({pboot:islogin}==1)}
+        <a href="{pboot:ucenter}" class="btn btn-sm btn-outline">个人中心</a>
+        {else}
+        {pboot:2if({pboot:registerstatus})}
+        <a href="{pboot:register}" class="btn btn-sm btn-outline">注册</a>
+        {/pboot:2if}
+        {pboot:2if({pboot:loginstatus})}
+        <a href="{pboot:login}" class="btn btn-sm btn-secondary">登录</a>
+        {/pboot:2if}
+        {/pboot:if}
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="header-spacer"></div>

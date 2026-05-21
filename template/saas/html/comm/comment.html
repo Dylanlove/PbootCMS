@@ -1,0 +1,97 @@
+{pboot:if({pboot:commentstatus})}
+<div class="comment-area my-5">
+  <h4 style="margin-bottom:10px;">发表评论</h4>
+  <form onsubmit="return submitcomment(this);" data-action="{pboot:commentaction}">
+    <div class="form-group">
+      <textarea name="comment" id="comment" class="form-control" placeholder="请输入评论内容"></textarea>
+    </div>
+    {pboot:2if({pboot:commentcodestatus})}
+    <div class="form-group">
+      <div class="row">
+        <div class="col-6 col-md-3">
+          <input type="text" name="checkcode" required id="checkcode" class="form-control" placeholder="验证码">
+        </div>
+        <div class="col-6 col-md-3">
+          <img title="点击刷新" class="codeimg" style="height:38px;cursor:pointer" src="{pboot:checkcode}" onclick="this.src='{pboot:checkcode}?'+Math.random();">
+        </div>
+      </div>
+    </div>
+    {/pboot:2if}
+    <button type="submit" class="btn btn-primary">提交评论</button>
+  </form>
+
+  <h4 style="margin-top:30px;margin-bottom:10px;">评论记录</h4>
+  <a name="comment"></a>
+  {pboot:comment contentid={content:id} num=20}
+  <div class="comment-item">
+    <img class="comment-avatar" src="[comment:headpic]" alt="">
+    <div class="comment-body">
+      <div class="comment-name">[comment:nickname] <span class="comment-time">[comment:date]</span></div>
+      <p class="comment-text">[comment:comment] <span class="reply-btn" data-action="[comment:replyaction]">回复</span></p>
+      {pboot:commentsub}
+      <div class="comment-reply mt-3 pt-3">
+        <div class="comment-name">[commentsub:nickname] <span class="comment-time">[commentsub:date]</span></div>
+        <p class="comment-text">@[commentsub:pnickname] [commentsub:comment] <span class="reply-btn" data-action="[commentsub:replyaction]">回复</span></p>
+      </div>
+      {/pboot:commentsub}
+    </div>
+  </div>
+  {/pboot:comment}
+
+  {pboot:2if({page:rows}>0)}
+  <div class="pagination">
+    <a href="{page:index}#comment">首页</a>
+    <a href="{page:pre}#comment">上一页</a>
+    <a href="{page:next}#comment">下一页</a>
+    <a href="{page:last}#comment">尾页</a>
+  </div>
+  {/pboot:2if}
+</div>
+
+<div class="modal-overlay" id="replyModal">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h5>回复评论</h5>
+      <button type="button" class="btn-link" onclick="document.getElementById('replyModal').classList.remove('open')">&times;</button>
+    </div>
+    <form onsubmit="return submitcomment(this);" data-action="" id="replyForm">
+      <div class="modal-body">
+        <div class="form-group">
+          <textarea name="comment" class="form-control" placeholder="请输入评论内容"></textarea>
+        </div>
+        {pboot:2if({pboot:commentcodestatus})}
+        <div class="form-group">
+          <div class="row">
+            <div class="col-6">
+              <input type="text" name="checkcode" required class="form-control" placeholder="验证码">
+            </div>
+            <div class="col-6">
+              <img title="点击刷新" class="codeimg" style="height:38px;cursor:pointer" src="{pboot:checkcode}" onclick="this.src='{pboot:checkcode}?'+Math.random();">
+            </div>
+          </div>
+        </div>
+        {/pboot:2if}
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="document.getElementById('replyModal').classList.remove('open')">取消</button>
+        <button type="submit" class="btn btn-primary">提交</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+$('.reply-btn').on('click',function(){
+  var url=$(this).data('action');
+  $('#replyModal').addClass('open');
+  $('#replyForm').data('action',url);
+});
+function submitcomment(obj){
+  var url=$(obj).data('action');
+  var comment=$(obj).find('[name="comment"]').val();
+  var checkcode=$(obj).find('[name="checkcode"]').val();
+  $.ajax({type:'POST',url:url,dataType:'json',data:{comment:comment,checkcode:checkcode},success:function(r){if(r.code){alert(r.data);$(obj)[0].reset();$('#replyModal').removeClass('open');window.location.reload();}else{if(r.tourl){if(confirm(r.data+'是否立即跳转登录？')){location.href=r.tourl;}}$('.codeimg').click();}},error:function(){alert('返回数据异常！');}});
+  return false;
+}
+</script>
+{/pboot:if}

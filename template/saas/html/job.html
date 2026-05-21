@@ -1,0 +1,26 @@
+{include file=comm/head.html}
+
+{include file=comm/top.html}
+
+<div class="container pages">
+  {include file=comm/position.html}
+
+  <div class="article-header">
+    <h2>{content:title}</h2>
+    <div class="article-meta">
+      <span>时间：{content:date style=Y-m-d}</span>
+      <span>访问量：{content:visits}</span>
+    </div>
+  </div>
+
+  <div class="content">{content:content}</div>
+
+  <div class="article-nav">
+    <span>上一篇：{content:precontent}</span>
+    <span>下一篇：{content:nextcontent}</span>
+  </div>
+</div>
+
+{include file=comm/comment.html}
+
+{include file=comm/foot.html}

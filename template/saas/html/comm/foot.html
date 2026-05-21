@@ -1,0 +1,124 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h5>{pboot:companyname}</h5>
+        <p>电话：{pboot:companyphone}<br>邮箱：{pboot:companyemail}<br>地址：{pboot:companyaddress}</p>
+      </div>
+      <div class="footer-col">
+        <h6>产品服务</h6>
+        {pboot:nav num=6 parent=0}
+        <a href="[nav:link]">[nav:name]</a>
+        {/pboot:nav}
+      </div>
+      <div class="footer-col">
+        <h6>支持帮助</h6>
+        <a href="{pboot:sitepath}/about/faq.html">常见问题</a>
+        <a href="{pboot:sitepath}/about/message.html">联系我们</a>
+        <a href="{pboot:sitepath}/about/search.html">站内搜索</a>
+      </div>
+      <div class="footer-qr">
+        <p>{pboot:qrcode string={pboot:httpurl}{URL}}</p>
+        <p style="margin-top:8px;font-size:0.8rem;">扫描二维码手机访问</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>{pboot:sitecopyright}</span>
+      <span><a href="http://beian.miit.gov.cn/" target="_blank" style="color:rgba(255,255,255,0.4)">{pboot:siteicp}</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <div class="row">
+    <div class="col"><a href="tel:{pboot:companymobile}"><span>&#9742;</span>电话</a></div>
+    <div class="col"><a href="http://wpa.qq.com/msgrd?v=3&uin={pboot:companyqq}&site=qq&menu=yes" target="_blank"><span>&#9993;</span>咨询</a></div>
+    <div class="col"><a href="{pboot:sitepath}/about/message.html"><span>&#9998;</span>留言</a></div>
+  </div>
+</div>
+
+<div class="online-service">
+  <dl>
+    <dt>
+      <h3>在线咨询<span class="remove" style="float:right;cursor:pointer;font-size:14px;opacity:0.5">&times;</span></h3>
+      <p><a target="_blank" href="http://wpa.qq.com/msgrd?v=3&uin={pboot:companyqq}&site=qq&menu=yes"><img border="0" src="{pboot:sitetplpath}/images/qq.jpg" alt="在线咨询"/><br>售前咨询专员</a></p>
+    </dt>
+    <dd>咨询</dd>
+  </dl>
+  <dl>
+    <dt>
+      <h3>微信联系<span class="remove" style="float:right;cursor:pointer;font-size:14px;opacity:0.5">&times;</span></h3>
+      <p><img src="{pboot:companyweixin}" style="width:100%;max-width:180px;"></p>
+    </dt>
+    <dd>微信</dd>
+  </dl>
+  <dl class="scroll-top">
+    <dd>&uarr;</dd>
+  </dl>
+</div>
+
+<script src="{pboot:sitetplpath}/js/main.js"></script>
+<script>
+// Ajax留言提交
+function submsg(obj){
+  var url='{pboot:msgaction}';
+  var contacts=$(obj).find("#contacts").val();
+  var mobile=$(obj).find("#mobile").val();
+  var content=$(obj).find("#content").val();
+  var checkcode=$(obj).find("#checkcode").val();
+  $.ajax({type:'POST',url:url,dataType:'json',data:{contacts:contacts,mobile:mobile,content:content,checkcode:checkcode},success:function(r){if(r.code){alert("提交成功，我们会尽快联系您！");$(obj)[0].reset();}else{if(r.tourl){if(confirm(r.data+'是否立即跳转登录？')){location.href=r.tourl;}}$('.codeimg').click();}},error:function(){alert('返回数据异常！');}});
+  return false;
+}
+// Ajax登录
+function login(obj){
+  var url='{pboot:login}';
+  var username=$(obj).find("#username").val();
+  var password=$(obj).find("#password").val();
+  var checkcode=$(obj).find("#checkcode").val();
+  $.ajax({type:'POST',url:url,dataType:'json',data:{username:username,password:password,checkcode:checkcode},success:function(r){if(r.code){alert("登录成功！");location.href=r.tourl;}else{$('#codeimg').click();alert(r.data);}},error:function(){alert('返回数据异常！');}});
+  return false;
+}
+// Ajax注册
+function register(obj){
+  var url='{pboot:register}';
+  var username=$(obj).find("#username").val();
+  var nickname=$(obj).find("#nickname").val();
+  var password=$(obj).find("#password").val();
+  var rpassword=$(obj).find("#rpassword").val();
+  var checkcode=$(obj).find("#checkcode").val();
+  $.ajax({type:'POST',url:url,dataType:'json',data:{username:username,nickname:nickname,password:password,rpassword:rpassword,checkcode:checkcode},success:function(r){if(r.code){alert("注册成功！");location.href=r.tourl;}else{$('#codeimg').click();alert(r.data);}},error:function(){alert('返回数据异常！');}});
+  return false;
+}
+// 检查注册
+function isRegister(){
+  var url='{pboot:isregister}';
+  var username=$("#username").val();
+  if(!username){$("#username").addClass("is-invalid");$("#usernote").text("请输入注册账号！");return false;}
+  $.ajax({type:'POST',url:url,dataType:'json',data:{username:username},success:function(r){if(r.code){$("#username").removeClass("is-valid").addClass("is-invalid");$("#usernote").text(r.data);}else{$("#username").removeClass("is-invalid").addClass("is-valid");$("#usernote").text(r.data);}},error:function(){alert('返回数据异常！');}});
+  return false;
+}
+// 发送邮件验证码
+function sendEmail(){
+  var url='{pboot:sendemail}';
+  var username=$("#username").val();
+  var email=$("#email").val();
+  var to=username||email;
+  if(!to){alert("请输入邮箱账号！");return false;}
+  $.ajax({type:'POST',url:url,dataType:'json',data:{to:to},success:function(r){alert(r.data);},error:function(){alert('返回数据异常！');}});
+  return false;
+}
+// 找回密码
+function retrieve(obj){
+  var url='{pboot:retrieve}';
+  var username=$(obj).find("#username").val();
+  var email=$(obj).find("#email").val();
+  var checkcode=$(obj).find("#checkcode").val();
+  var password=$(obj).find("#password").val();
+  $.ajax({type:'POST',url:url,dataType:'json',data:{username:username,email:email,checkcode:checkcode,password:password},success:function(r){if(r.code){alert("密码设置成功！");location.href=r.tourl;}else{$('#codeimg').click();alert(r.data);}},error:function(){alert('返回数据异常！');}});
+  return false;
+}
+</script>
+
+{pboot:sitestatistical}
+</body>
+</html>

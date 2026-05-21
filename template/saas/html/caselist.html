@@ -1,0 +1,24 @@
+{include file=comm/head.html}
+
+{include file=comm/top.html}
+
+<div class="container pages">
+  {include file=comm/position.html}
+  {include file=comm/sortnav.html}
+
+  <div class="case-grid">
+    {pboot:list num=6 order=date}
+    <div class="case-card">
+      <div class="card-img card-img-200"><a href="[list:link]"><img src="[list:ico]" alt="[list:title]"></a></div>
+      <div class="card-body">
+        <h5><a href="[list:link]">[list:title lencn=20]</a></h5>
+        <p class="text-soft fs-14 mt-2">[list:content drophtml=1 dropblank=1 lencn=80]</p>
+      </div>
+    </div>
+    {/pboot:list}
+  </div>
+
+  {include file=comm/page.html}
+</div>
+
+{include file=comm/foot.html}

@@ -1,0 +1,140 @@
+{include file=comm/head.html}
+
+{include file=comm/top.html}
+
+<div class="container pages">
+  {include file=comm/position.html}
+
+  <div class="section-header fade-in" style="padding-top:0;margin-top:0">
+    <span class="section-label">灵活定价</span>
+    <h2>选择适合您的方案</h2>
+    <p class="section-subtitle">所有方案均包含14天免费试用，无需绑定信用卡</p>
+  </div>
+
+  <div class="text-center mb-4 fade-in">
+    <div class="pricing-toggle">
+      <button class="active" data-period="monthly">按月付费</button>
+      <button data-period="yearly">按年付费 <span class="pricing-save">省20%</span></button>
+    </div>
+  </div>
+
+  <div class="pricing-grid fade-in">
+    <div class="pricing-card">
+      <div class="pricing-name">基础版</div>
+      <div class="pricing-desc">适合初创团队快速启动</div>
+      <div class="pricing-price"><span class="currency">&yen;</span><span class="amount" data-price-monthly="299" data-price-yearly="239">299</span><span class="period">/月</span></div>
+      <ul class="pricing-features">
+        <li>5 个团队成员</li>
+        <li>基础数据分析</li>
+        <li>邮件支持</li>
+        <li>10GB 存储空间</li>
+        <li class="disabled">高级报表</li>
+        <li class="disabled">API 接口</li>
+        <li class="disabled">定制开发</li>
+      </ul>
+      <a href="{pboot:sitepath}/about/message.html" class="btn btn-outline w-100">免费试用</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-badge">最受欢迎</div>
+      <div class="pricing-name">专业版</div>
+      <div class="pricing-desc">适合成长型企业规模化运营</div>
+      <div class="pricing-price"><span class="currency">&yen;</span><span class="amount" data-price-monthly="899" data-price-yearly="719">899</span><span class="period">/月</span></div>
+      <ul class="pricing-features">
+        <li>20 个团队成员</li>
+        <li>高级数据分析</li>
+        <li>7x24 电话支持</li>
+        <li>100GB 存储空间</li>
+        <li>高级报表</li>
+        <li>API 接口</li>
+        <li class="disabled">定制开发</li>
+      </ul>
+      <a href="{pboot:sitepath}/about/message.html" class="btn btn-gold w-100">立即开通</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-name">企业版</div>
+      <div class="pricing-desc">适合大型企业的定制化需求</div>
+      <div class="pricing-price"><span class="currency">&yen;</span><span class="amount" data-price-monthly="2999" data-price-yearly="2399">2999</span><span class="period">/月</span></div>
+      <ul class="pricing-features">
+        <li>无限团队成员</li>
+        <li>全功能数据看板</li>
+        <li>专属客户经理</li>
+        <li>1TB 存储空间</li>
+        <li>定制化报表</li>
+        <li>优先 API 速率</li>
+        <li>定制开发</li>
+      </ul>
+      <a href="{pboot:sitepath}/about/message.html" class="btn btn-outline w-100">联系销售</a>
+    </div>
+  </div>
+
+  <div class="section-header fade-in" style="margin-top:64px">
+    <span class="section-label">功能对比</span>
+    <h2>详细功能对比</h2>
+  </div>
+
+  <div class="compare-table-wrapper fade-in">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="min-width:180px">功能</th>
+          <th>基础版</th>
+          <th>专业版</th>
+          <th>企业版</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>团队成员数</td><td>5人</td><td>20人</td><td>无限</td></tr>
+        <tr><td>存储空间</td><td>10GB</td><td>100GB</td><td>1TB</td></tr>
+        <tr><td>数据分析</td><td>基础</td><td>高级</td><td>全功能</td></tr>
+        <tr><td>报表导出</td><td><span class="compare-mark">&check;</span></td><td><span class="compare-mark">&check;</span></td><td><span class="compare-mark">&check;</span></td></tr>
+        <tr><td>API 接口</td><td><span class="compare-none">&mdash;</span></td><td><span class="compare-mark">&check;</span></td><td><span class="compare-mark">&check;</span></td></tr>
+        <tr><td>自定义字段</td><td><span class="compare-none">&mdash;</span></td><td><span class="compare-mark">&check;</span></td><td><span class="compare-mark">&check;</span></td></tr>
+        <tr><td>自动化流程</td><td><span class="compare-none">&mdash;</span></td><td><span class="compare-mark">&check;</span></td><td><span class="compare-mark">&check;</span></td></tr>
+        <tr><td>权限管理</td><td>基础</td><td>高级</td><td>自定义</td></tr>
+        <tr><td>技术支持</td><td>邮件</td><td>7x24电话</td><td>专属经理</td></tr>
+        <tr><td>SLA 保障</td><td>99.5%</td><td>99.9%</td><td>99.99%</td></tr>
+        <tr><td>SSO 单点登录</td><td><span class="compare-none">&mdash;</span></td><td><span class="compare-none">&mdash;</span></td><td><span class="compare-mark">&check;</span></td></tr>
+        <tr><td>定制开发</td><td><span class="compare-none">&mdash;</span></td><td><span class="compare-none">&mdash;</span></td><td><span class="compare-mark">&check;</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-header fade-in" style="margin-top:64px">
+    <span class="section-label">FAQ</span>
+    <h2>常见问题</h2>
+  </div>
+
+  <div class="accordion fade-in">
+    <div class="accordion-item open">
+      <button class="accordion-header">如何开始免费试用？<span class="accordion-icon">&#9660;</span></button>
+      <div class="accordion-body"><div class="accordion-content">注册账号后即可获得14天免费试用期，无需绑定信用卡。试用期间可使用专业版全部功能。</div></div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header">支持哪些支付方式？<span class="accordion-icon">&#9660;</span></button>
+      <div class="accordion-body"><div class="accordion-content">支持微信支付、支付宝、银行转账等多种支付方式。企业版还支持对公转账和合同签约。</div></div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header">可以随时更换套餐吗？<span class="accordion-icon">&#9660;</span></button>
+      <div class="accordion-body"><div class="accordion-content">可以随时在后台升级或降级套餐，费用按日折算。升级即时生效，降级从下一个计费周期开始。</div></div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header">是否提供发票？<span class="accordion-icon">&#9660;</span></button>
+      <div class="accordion-body"><div class="accordion-content">支持开具增值税普通发票和专用发票，购买后可在后台自助申请，7个工作日内开具。</div></div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header">不满意可以退款吗？<span class="accordion-icon">&#9660;</span></button>
+      <div class="accordion-body"><div class="accordion-content">我们提供7天无理由退款保障。如对产品不满意，可在购买后7天内联系客服申请全额退款。</div></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="cta-section">
+  <div class="container">
+    <h2 class="fade-in">还没有找到适合的方案？</h2>
+    <p class="fade-in">联系我们，为您定制专属企业解决方案</p>
+    <a href="{pboot:sitepath}/about/message.html" class="btn btn-gold btn-lg fade-in">联系销售顾问</a>
+  </div>
+</div>
+
+{include file=comm/foot.html}
